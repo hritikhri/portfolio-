@@ -48,6 +48,22 @@ html:not(.dark) {
   color-scheme: light;
 }
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 4px;
