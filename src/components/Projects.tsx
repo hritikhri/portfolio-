@@ -294,7 +294,7 @@ const Projects: React.FC = () => {
             >
               {/* Image */}
               <div className="relative">
-                <div className="img-zoom h-40 sm:h-44 lg:h-40 overflow-hidden">
+                <div className="img-zoom h-60 sm:h-44 lg:h-40 overflow-hidden">
                   <img
                     src={project.image || project.url}
                     alt={project.name}
