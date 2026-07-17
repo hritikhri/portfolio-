@@ -67,7 +67,7 @@ const AICaseStudyModal: React.FC<AICaseStudyModalProps> = ({
 
           <button
             onClick={onClose}
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+            className={`w-9 h-9 rounded-full cursor-pointer flex items-center justify-center transition-colors ${
               isDark
                 ? "text-gray-400 hover:text-white hover:bg-white/8"
                 : "text-gray-400 hover:text-gray-700 hover:bg-gray-100"
@@ -230,31 +230,39 @@ const AICaseStudyModal: React.FC<AICaseStudyModalProps> = ({
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Links */}
-          <div className="flex gap-3 pt-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn-primary border flex-1 justify-center text-[13px] ${
-                isDark
-                  ? "border-white/10 text-gray-300 hover:bg-white/5"
-                  : "border-gray-200 text-gray-700 hover:bg-gray-50"
-              }`}
-            >
-              <GithubIcon /> GitHub
-            </a>
+        {/* Fixed Bottom Links */}
+        <div 
+          className="sticky bottom-0 z-10 flex gap-3 p-6 border-t backdrop-blur-sm"
+          style={{
+            borderColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)",
+            background: isDark
+              ? "rgba(11,15,25,0.95)"
+              : "rgba(255,255,255,0.95)",
+          }}
+        >
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn-primary border flex-1 justify-center text-[13px] ${
+              isDark
+                ? "border-white/10 text-gray-300 hover:bg-white/5"
+                : "border-gray-200 text-gray-700 hover:bg-gray-50"
+            }`}
+          >
+            <GithubIcon /> GitHub
+          </a>
 
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary bg-[#4F8CFF] hover:bg-[#3a75e8] text-white flex-1 justify-center text-[13px]"
-            >
-              <ExternalLink size={14} /> Live Demo
-            </a>
-          </div>
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary bg-[#4F8CFF] hover:bg-[#3a75e8] text-white flex-1 justify-center text-[13px]"
+          >
+            <ExternalLink size={14} /> Live Demo
+          </a>
         </div>
       </motion.div>
     </motion.div>

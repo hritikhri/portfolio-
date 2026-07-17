@@ -27,7 +27,7 @@ const AppContent: React.FC = () => {
         fontFamily: "Inter, sans-serif",
       }}
     >
-      <ScrollProgress />
+      {/* <ScrollProgress /> */}
       <Navbar />
 
       <main>

@@ -37,8 +37,8 @@ const profiles = [
     handle: '@hritikhri',
     href: 'https://github.com/hritikhri',
     icon: <GithubIcon />,
-    accent: '#111827',
-    accentBg: '#11182715',
+    accent: '#2e4068',
+    accentBg: '#0051ff15',
     note: 'Projects, commits, and code history',
   },
   {

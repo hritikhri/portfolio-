@@ -35,14 +35,15 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.3, ease: "easeOut" }}
+        // Reverted back to standard overflow-y-auto so touchpad works perfectly everywhere
         className={`relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl border shadow-2xl ${
           isDark ? "bg-[#0B0F19] border-white/10" : "bg-white border-gray-200"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
+        {/* Header - Fixed to top */}
         <div
-          className="sticky top-0 z-10 flex items-center justify-between p-6 pb-4 border-b backdrop-blur-sm"
+          className="sticky top-0 z-20 flex items-center justify-between p-6 pb-4 border-b backdrop-blur-sm"
           style={{
             borderColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)",
             background: isDark
@@ -65,7 +66,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors ${
+            className={`w-9 h-9 cursor-pointer rounded-full flex items-center justify-center transition-colors ${
               isDark
                 ? "text-gray-400 hover:text-white hover:bg-white/8"
                 : "text-gray-400 hover:text-gray-700 hover:bg-gray-100"
@@ -75,6 +76,7 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
           </button>
         </div>
 
+        {/* Scrollable Content */}
         <div className="p-6 space-y-6">
           {/* Image */}
           <div className="img-zoom rounded-2xl overflow-hidden aspect-video">
@@ -187,30 +189,38 @@ const CaseStudyModal: React.FC<CaseStudyModalProps> = ({
               ))}
             </div>
           </div>
+        </div>
 
-          {/* Links */}
-          <div className="flex gap-3 pt-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`btn-primary border flex-1 justify-center text-[13px] ${
-                isDark
-                  ? "border-white/10 text-gray-300 hover:bg-white/5"
-                  : "border-gray-200 text-gray-700 hover:bg-gray-50"
-              }`}
-            >
-              <GithubIcon /> GitHub
-            </a>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary bg-[#4F8CFF] hover:bg-[#3a75e8] text-white flex-1 justify-center text-[13px]"
-            >
-              <ExternalLink size={14} /> Live Demo
-            </a>
-          </div>
+        {/* Links - Fixed to Bottom */}
+        <div
+          className="sticky bottom-0 z-20 flex gap-3 p-6 pt-4 border-t backdrop-blur-sm mt-auto"
+          style={{
+            borderColor: isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.06)",
+            background: isDark
+              ? "rgba(11,15,25,0.95)"
+              : "rgba(255,255,255,0.95)",
+          }}
+        >
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`btn-primary border flex-1 justify-center text-[13px] ${
+              isDark
+                ? "border-white/10 text-gray-300 hover:bg-white/5"
+                : "border-gray-200 text-gray-700 hover:bg-gray-50"
+            }`}
+          >
+            <GithubIcon /> GitHub
+          </a>
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary bg-[#4F8CFF] hover:bg-[#3a75e8] text-white flex-1 justify-center text-[13px]"
+          >
+            <ExternalLink size={14} /> Live Demo
+          </a>
         </div>
       </motion.div>
     </motion.div>
@@ -297,7 +307,7 @@ const Projects: React.FC = () => {
                   style={{
                     background: isDark
                       ? "linear-gradient(to bottom, rgba(17,24,39,0.55), transparent 55%)"
-                      : "linear-gradient(to bottom, rgba(255,255,255,0.7), transparent 55%)",
+                      : "linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent 55%)",
                   }}
                 />
               </div>

@@ -70,7 +70,7 @@ const Contact: React.FC = () => {
   }`;
 
   return (
-    <section id="contact" className="py-20  relative">
+    <section id="contact" className="py-30  relative">
       <div className="container">
         <div ref={ref} className="max-w-4xl mx-auto">
           {/* Header */}

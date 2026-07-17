@@ -48,7 +48,7 @@ const BeyondCoding: React.FC = () => {
   const isInView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section className="py-24 relative">
+    <section className="py-30 relative">
       <div className="container">
         {/* Header */}
         <motion.div
