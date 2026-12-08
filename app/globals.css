@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: rgb(24 24 27);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: rgb(24 24 27);
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.HtmlBody{
+  /* background-color: gray; */
+  width: 100vw;
+  height: fit-content;
+  overflow-y: scroll;
+  overflow-x: hidden;
+    display: flex;
+    flex-direction: row;
+    /* align-items: center; */
+    justify-content: center;
+     
+}
+.dark{
+  background-color: var(--foreground);
+  color: var(--background);
+  .Navbar{
+    background-color: var(--foreground);
+  }
+}
+.light{
+  background-color: var(--background);
+  color: var(--foreground);
+  .Navbar{
+      background-color: rgb(24 24 27);
+  }
+}
+.Navbar{
+  background-color: var(--background);
+  height: 100px;
+  width: 100vw;
+  position: fixed;
+  top: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navBtns{
+  width: fit-content;
+  /* height: 40px; */
+  display: flex;
+  /* padding: 4px 4px; */
+  align-items: center;
+  justify-content: space-around;
+  border: 1px solid rgb(97, 97, 97);
+  border-radius: 30px;
+  button{
+    /* height: 28px; */
+    font-weight: 600;
+    cursor: pointer;
+    padding: 8px 28px;
+    font-size: 15px;
+    border-radius: 8px;
+}
+}
+.navBtns a.active {
+    color:rgb(13 148 136);
+}
+/* .navBtns a.active:hover {
+    color: rgb(50, 47, 47);
+} */
+.themeBtn{
+  margin-right: 250px;   
+  border: 1px solid rgb(13 148 136);
+  /* background-color: gray; */
+  border-radius: 15px;
+  height: 40px;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.footer{
+  height: 300px;
+  padding-left: 100px;
+  /* padding: 0 200px; */
+  /* color: black; */
+  /* width: 80vw; */
+  /* border-top: 1px solid gray; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* justify-content: space-around; */
+
+}
+.footer-Links{
+  /* height: 90%; */
+  width: 19%;
+  display: flex;
+  /* align-items: center; */
+  flex-direction: column;
+  /* background-color: gray; */
+  a{
+    font-size: 17px;
+    font-weight: 300;
+    padding: 10px 10px;
+    width: fit-content;
+    border-radius: 5px;
+    color: rgb(130, 129, 129);
+  }
+  a:hover{
+    color: rgba(130, 129, 129, 0.571);
+  }
+}
+.copyright{
+  width: 100vw;
+  display: flex;
+  padding: 10 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* background-color: red; */
+  display: flex;
+  p{
+  }
+  h1{
+    /* color:rebeccapurple; */
+  }
+}
+/* home page  */
+.HomePage{
+  height: 85vh;
+  /* background-color: darkgray; */
+  display: flex;
+  justify-content: center;
+}
+.persnol-info{
+  display: flex;
+  /* padding: 30px; */
+  align-items: center;
+  justify-content: center;
+}
+.profile-Pic{
+  padding: 30px;
+  background-color: red;
+}
+.name{
+  h1{
+    font-size: 45px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: 550;
+  }
+  h3{
+    font-size: 23px;
+    font-weight: 600; 
+  }
+  h2{
+    font-size: 18px;
+  }
+}
+.dp{
+  height: 100px;
+  width: 100px;
+  margin-left: 50px;
+  margin-top: 0;
+  background-color: purple;
+}
+
+/* projects */
+.projects{
+  padding-top: 100px;
+  width: 100vw;
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+}
+.projectsCon{
+  width: 60vw;
+  /* background-color: red; */
+}
+.projects-top{
+  padding: 10px 0 30px 0;
+  /* background-color: gray; */
+  h1{
+    padding-top: 10px;
+    font-size: 50px;
+    font-weight: 800;
+  }
+  h2{
+    padding-top: 10px;
+    font-size: 15px;
+  }
+  span{
+    font-size: 15px;
+    padding: 5px 0;
+  }
+}
+
+/* projects Card */
+
+.ProjectCardCon{
+  width: 29vw;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  padding:20px;
+  border: 1.5px solid rgb(31 41 55);
+  border-radius: 8px;
+  /* border: 1px solid violet; */
+}
+.project-name{
+  h3{
+  font-size: 25px;
+  padding: 10px 0;
+  font-weight: 600;
+
+}
+}
+.nameImg{
+  display: flex;
+  flex-direction: column;
+}
+.project-phara{
+  p{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+    /* font-weight: 100; */
+    padding-bottom: 10px;
+  }
+}
+.project-img{
+  height: 50px;
+  width: 50px;
+}
+.projects-techStacks{
+  /* background-color: red; */
+  height:fit-content ;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  /* justify-content: space-around; */
+  i{
+    cursor: pointer;
+    font-size: 13px;
+    margin-top: 4px;
+    margin-right: 5px;
+    padding: 5px 10px;
+    text-transform: lowercase;
+    border: 1px solid rgba(128, 128, 128, 0.326);
+    border-radius: 4px;
+    /* border-color: gray; */
+  }
+}
+.projectCon{
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.projects-bottom{
+  h1{
+    font-size: 35px;
+    font-weight:600;
+    padding-top: 20px;
+  }
+}
+.light {
+  .githubBtn{
+      border: 1px solid gray;
+      background-color: red;
+
+  }
+}
+.githubBtn{
+  /* background-color: red; */
+  justify-content: center;
+  display: flex;
+  cursor: pointer;
+  button{
+    padding: 5px 10px ;
+    border: 1px solid white;
+    border-radius: 8px;
+  }
+}
+.homeProjects{
+  width: 60vw;
+  h1{
+    font-size: 40px;
+    font-weight: 600;
+  }
+}
+.Programing-languages{
+  /* background-color: aliceblue; */
+  height: 500px;
+}
+.about{
+  /* background-color: #ededed; */
+  flex-direction: column;
+}
+.Lan-top{
+  background-color: red;
+  display: flex;
+  flex-wrap: wrap;
+}
+.LanguageCard{
+  /* height: 100px;
+  width: 300px;  */
+  /* align-items: center; */
+  justify-content: start;
+  /* background-color: gray; */
+}
+.aboutCon{
+  width: 60vw;
+}
